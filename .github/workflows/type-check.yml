@@ -15,7 +15,8 @@ on:
 
 jobs:
   type_check:
-    uses: OpenVoiceOS/gh-automations/.github/workflows/type-check.yml@dev
+    uses: OpenVoiceOS/gh-automations/.github/workflows/type-check.yml@fix/checks-must-name-what-they-checked
     secrets: inherit
     with:
       pr_comment: true
+      gh_automations_ref: "fix/checks-must-name-what-they-checked"

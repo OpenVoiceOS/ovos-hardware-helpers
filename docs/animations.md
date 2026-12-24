@@ -75,7 +75,7 @@ Give each animation an `sRGBAColor`. The animations read its `r`, `g` and `b` fi
 | `blink` | 0.25 s on, 0.25 s off | `num_blinks` blinks | runs one cycle | after each cycle |
 | `alternating` | 0.5 s | one even step and one odd step | repeats | after each step |
 
-`blink` with `repeat=True` repeats, with a pause of 0.5 s between cycles. With `one_shot=True`, it runs one cycle.
+`blink` first turns the LEDs off for 0.25 s. A `stop()` in that time ends the animation before the first blink. With `repeat=True` it repeats, with a pause of 0.5 s between cycles. With `one_shot=True`, it runs one cycle.
 
 `fill` always runs one pass. It writes a warning to the log when you give it a `timeout` or `one_shot=False`. Its `stop()` does nothing.
 

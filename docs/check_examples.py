@@ -100,12 +100,21 @@ documented = {names(r[0])[0]: (names(r[1])[0], names(r[2])[0])
 source = {key: (cls, arguments(method(cls, "__init__"), 2)) for key, cls in registry.items()}
 compare("animation classes and arguments", documented, source)
 
-# start() defaults
-for key, cls in registry.items():
-    default = arguments(method(cls, "start"), 1).split("one_shot")[1]
-    expected = "=True" if key == "fill" else "=False"
-    if not default.endswith(expected):
-        errors.append(f"{cls}.start(): one_shot default is {default}, docs say {expected}")
+# start() defaults: the general signature on the page, then its exceptions
+page = (DOCS / "animations.md").read_text()
+general = re.findall(r"`start\(timeout=None, one_shot=(\w+)\)`", page)
+stated = dict(re.findall(r"For `(\w+)`, the default of `one_shot` is `(\w+)`", page))
+documented = {key: [stated[key]] if key in stated else general for key in registry}
+source = {key: [arguments(method(cls, "start"), 1).split("one_shot=")[1]]
+          for key, cls in registry.items()}
+compare("start() one_shot defaults", documented, source)
+
+# get_cpu_temp() value of the base class
+documented = set(re.findall(r"`(-\d+\.\d+)`", (DOCS / "fan-and-switches.md").read_text()))
+cpu_temp = next(f for f in classes("ovos_hardware_helpers.fan")["AbstractFan"].body
+                if isinstance(f, ast.FunctionDef) and f.name == "get_cpu_temp")
+compare("AbstractFan.get_cpu_temp() value", documented,
+        {ast.unparse(n.value) for n in ast.walk(cpu_temp) if isinstance(n, ast.Return)})
 
 
 def used_classes(cls):

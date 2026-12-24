@@ -14,8 +14,8 @@ Normalizes any color representation to an `ovos_color_parser.models.Color` objec
 | `Color` instance | Returned unchanged |
 | Hex string `"#rrggbb"` | `sRGBAColor.from_hex_str()` |
 | Named string (exact) | `color_from_description(color, fuzzy=False)` |
-| Named string (fuzzy) | `color_from_description(color)` on failure of exact |
-| 3- or 4-tuple of ints | `sRGBAColor(color)` |
+| Named string (fuzzy) | `color_from_description(color)` when there is no exact match |
+| 3- or 4-tuple of ints | `sRGBAColor(*color)` |
 | Anything else | Falls back to `color_from_description("Mycroft blue", fuzzy=False)` |
 
 Logs at DEBUG level while resolving. Logs WARNING on final fallback.

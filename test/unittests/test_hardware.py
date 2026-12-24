@@ -64,13 +64,23 @@ class TestAbstractLed(unittest.TestCase):
         self.assertEqual(AbstractLed.scale_brightness(255, 0.0), 0.0)
 
     def test_eval_color_with_tuple(self):
-        """Test eval_color with RGB tuple fails to parse"""
+        """Test eval_color with an RGB and an RGBA tuple"""
         from ovos_hardware_helpers.led import eval_color
+        from ovos_color_parser.models import sRGBAColor
 
-        # sRGBAColor constructor expects r, g, b as separate args, not a tuple
-        # So eval_color(tuple) returns None (no fallback for tuples)
-        color = eval_color((255, 0, 0))
-        self.assertIsNone(color)
+        self.assertEqual(eval_color((255, 128, 0)), sRGBAColor(255, 128, 0))
+        self.assertEqual(eval_color((255, 128, 0, 10)),
+                         sRGBAColor(255, 128, 0, 10))
+
+    def test_eval_color_with_a_misspelt_name(self):
+        """A name without an exact match gets a fuzzy match"""
+        from ovos_hardware_helpers.led import eval_color
+        from ovos_color_parser import color_from_description
+
+        self.assertIsNone(color_from_description("yelow", fuzzy=False))
+        color = eval_color("yelow")
+        self.assertIsNotNone(color)
+        self.assertEqual(color.hex_str, color_from_description("yelow").hex_str)
 
 
 class TestLedAnimations(unittest.TestCase):

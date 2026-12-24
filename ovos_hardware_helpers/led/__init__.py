@@ -17,19 +17,14 @@ def eval_color(color):
             except Exception as e:
                 LOG.debug(f"Could not get color {color} from hex code: {e}")
         try:
-            LOG.debug(f"Color is string, but not hex  {color}  {color_from_description(color, fuzzy=False)}")
-            # Try an exact match of the color name
-            return color_from_description(color, fuzzy=False)
+            # an unknown name gives None
+            return color_from_description(color, fuzzy=False) or \
+                color_from_description(color)
         except Exception as e:
-            LOG.debug(f"Could not get color {color} from description: {e}. Trying fuzzy match")
-            try:
-                return color_from_description(color)
-            except Exception as e:
-                LOG.debug(f"Could not get color {color}: {e}")
+            LOG.debug(f"Could not get color {color} from description: {e}")
     elif isinstance(color, tuple) and 3 <= len(color) <= 4:
         try:
-            color = sRGBAColor(color)
-            return color
+            return sRGBAColor(*color)
         except Exception as e:
             LOG.debug(f"Could not get color {color} from RGB: {e}")
     else:

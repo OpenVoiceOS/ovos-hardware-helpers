@@ -21,7 +21,7 @@ Install it in the environment of the plugin that imports it.
 
 ## Example
 
-This driver has no hardware. It prints the state of four LEDs each time the state changes.
+This driver has no hardware. It prints the state of four LEDs each time the animation sets them.
 
 ```python
 from ovos_color_parser import sRGBAColor

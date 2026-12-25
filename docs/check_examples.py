@@ -181,6 +181,10 @@ for page in [ROOT / "README.md", *sorted(DOCS.glob("*.md"))]:
         parsed = ast.parse(code)
         bases = {}
         for node in ast.walk(parsed):
+            if (isinstance(node, ast.Subscript) and ast.unparse(node.value) == "animations"
+                    and isinstance(node.slice, ast.Constant) and node.slice.value not in registry):
+                errors.append(f"{page.name}: animations has no {node.slice.value}")
+        for node in ast.walk(parsed):
             if isinstance(node, ast.ImportFrom) and node.module in MODULES:
                 defined = {getattr(n, "name", None) for n in tree(node.module).body}
                 defined |= {ast.unparse(n.targets[0]) for n in tree(node.module).body

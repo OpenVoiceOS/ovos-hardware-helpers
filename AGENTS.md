@@ -12,7 +12,7 @@
 | `ovos_hardware_helpers/switches.py` | `AbstractSwitches` |
 | `ovos_hardware_helpers/version.py` | The version. The release workflow writes it |
 | `test/unittests/test_hardware.py` | Unit tests with mock drivers |
-| `docs/` | User pages. `docs/check_examples.py` compares them with the source |
+| `docs/` | User pages. `docs/check_examples.py` compares the member tables, the animation arguments, the step times and the example imports with the source. It does not compare the other columns of the animation tables: read `animations.py` for those |
 
 ## Setup and test
 
@@ -34,7 +34,7 @@ The pytest, ruff and mypy commands come from the shared workflows that the files
 | `lint.yml` | `ruff check .` |
 | `type-check.yml` | `mypy .` |
 | `license_tests.yml`, `pipaudit.yml` | Checks of dependency licenses and known vulnerabilities |
-| `release_workflow.yml` | After a merge to `dev` that changes more than documentation: version, changelog, a GitHub prerelease and a PyPI upload. The PyPI version has no alpha suffix, because `VERSION` in `version.py` leaves it out |
+| `release_workflow.yml` | After a merge to `dev` that changes more than documentation: version, changelog, a GitHub prerelease and a PyPI upload. The PyPI version has no alpha suffix, because `VERSION` in `version.py` leaves it out. The upload fails when PyPI already has that version. Thus a later alpha of the same version number does not reach PyPI |
 
 ## Rules
 
